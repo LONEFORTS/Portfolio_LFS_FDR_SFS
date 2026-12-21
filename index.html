@@ -21,8 +21,10 @@
 /* Theme boot — runs before first paint to avoid flash of wrong theme */
 (function(){var t=null;try{t=localStorage.getItem('lone-theme')}catch(e){}
 if(t==='paper')t='gilded';
-if(t!=='gilded'&&t!=='dark'&&t!=='crystal'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'gilded':'dark';}
-document.documentElement.setAttribute('data-theme',t);})();
+if(t==='crystal'){t='abyssal';try{localStorage.setItem('lone-theme',t)}catch(e){}}
+if(t!=='gilded'&&t!=='dark'&&t!=='abyssal'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'gilded':'dark';}
+document.documentElement.setAttribute('data-theme',t);
+document.documentElement.setAttribute('data-mode',t);})();
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23fff' text-anchor='middle'%3EAL%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
@@ -250,8 +252,8 @@ body.menu-open{overflow:hidden}
       <li><a href="#credentials" data-section="credentials">Credentials</a></li>
       <li><a href="#contact" data-section="contact">Contact</a></li>
     </ul>
-    <button type="button" class="theme-switch" role="button" data-mode="dark" aria-label="Dark mode. Click to switch to Lotus mode">
-      <span class="sw-d" aria-hidden="true">Dark</span><span class="sw-thumb" aria-hidden="true"></span><span class="sw-g" aria-hidden="true">Lotus</span><span class="sw-c" aria-hidden="true">Crystal</span>
+    <button type="button" class="theme-switch" data-mode="dark" aria-label="Dark mode. Click to switch to Lotus mode">
+      <span class="theme-mark" aria-hidden="true"></span><span class="theme-name">Dark</span><span class="theme-next" aria-hidden="true">↗</span>
     </button>
     <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
       <span></span><span></span><span></span>
@@ -264,8 +266,8 @@ body.menu-open{overflow:hidden}
   <a href="#skills">Skills</a>
   <a href="#credentials">Credentials</a>
   <a href="#contact">Contact</a>
-  <button type="button" class="theme-switch" role="button" data-mode="dark" aria-label="Dark mode. Click to switch to Lotus mode">
-    <span class="sw-d" aria-hidden="true">Dark</span><span class="sw-thumb" aria-hidden="true"></span><span class="sw-g" aria-hidden="true">Lotus</span><span class="sw-c" aria-hidden="true">Crystal</span>
+  <button type="button" class="theme-switch" data-mode="dark" aria-label="Dark mode. Click to switch to Lotus mode">
+    <span class="theme-mark" aria-hidden="true"></span><span class="theme-name">Dark</span><span class="theme-next" aria-hidden="true">↗</span>
   </button>
 </div>
 
@@ -560,12 +562,12 @@ body.menu-open{overflow:hidden}
       }
       ctx.globalAlpha = 1;
     }
-    const isLightNow = () => {
+    const isStillMode = () => {
       const mode = document.documentElement.getAttribute('data-theme');
-      return mode === 'gilded' || mode === 'crystal';
+      return mode === 'gilded' || mode === 'abyssal';
     };
     function loop(t) {
-      if (!pageHidden && !isLightNow() && t - lastF > 30) { lastF = t; draw(); }
+      if (!pageHidden && !isStillMode() && t - lastF >= 33) { lastF = t; draw(); }
       if (!RM) requestAnimationFrame(loop);
     }
     window.addEventListener('resize', () => {
@@ -610,9 +612,34 @@ body.menu-open{overflow:hidden}
     let lastT = performance.now(), onScreen = false;
     const modeNow = () => document.documentElement.getAttribute('data-theme') || 'dark';
     const isGilded = () => modeNow() === 'gilded';
-    const isCrystal = () => modeNow() === 'crystal';
-    const inkC = a => isGilded() ? 'rgba(244,232,200,' + a + ')' : (isCrystal() ? 'rgba(57,96,125,' + a + ')' : 'rgba(255,255,255,' + a + ')');
-    const goldC = a => isGilded() ? 'rgba(222,184,96,' + a + ')' : (isCrystal() ? 'rgba(85,127,159,' + a + ')' : 'rgba(255,255,255,' + a + ')');
+    const isAbyssal = () => modeNow() === 'abyssal';
+    let paletteMode = '';
+    let graphPalette = {};
+    function syncGraphPalette() {
+      const mode = modeNow();
+      if (mode === paletteMode) return;
+      paletteMode = mode;
+      if (mode === 'abyssal') {
+        const styles = getComputedStyle(document.documentElement);
+        graphPalette = {
+          edge: styles.getPropertyValue('--abyssal-edge-rgb').trim(),
+          accent: styles.getPropertyValue('--abyssal-copper-rgb').trim(),
+          ink: styles.getPropertyValue('--abyssal-ink-rgb').trim(),
+          bead: styles.getPropertyValue('--abyssal-bead').trim(),
+          beadCore: styles.getPropertyValue('--abyssal-bead-core').trim(),
+          beadRim: styles.getPropertyValue('--abyssal-bead-rim').trim(),
+          specular: styles.getPropertyValue('--abyssal-specular-rgb').trim()
+        };
+      }
+    }
+    const inkC = a => {
+      syncGraphPalette();
+      return isGilded() ? 'rgba(244,232,200,' + a + ')' : (isAbyssal() ? 'rgba(' + graphPalette.edge + ',' + a + ')' : 'rgba(255,255,255,' + a + ')');
+    };
+    const goldC = a => {
+      syncGraphPalette();
+      return isGilded() ? 'rgba(222,184,96,' + a + ')' : (isAbyssal() ? 'rgba(' + graphPalette.accent + ',' + a + ')' : 'rgba(255,255,255,' + a + ')');
+    };
 
     function layout(keep) {
       const cols = W < 540 ? 2 : (W > 900 ? 4 : 3), rows = Math.ceil(SKILLS.length / cols);
@@ -720,7 +747,8 @@ body.menu-open{overflow:hidden}
     function render(dt) {
       ctx.clearRect(0, 0, W, H);
       const gilded = isGilded();
-      const crystal = isCrystal();
+      const abyssal = isAbyssal();
+      syncGraphPalette();
       if (dragging < 0 && mouse.inside) hovered = hit(mouse.x, mouse.y); else if (!mouse.inside) hovered = -1;
       nodes.forEach((n, i) => {
         if (!n.held && !RM) {
@@ -757,20 +785,38 @@ body.menu-open{overflow:hidden}
         ctx.strokeStyle = dim ? inkC(0.16) : (gilded ? goldC(0.9) : inkC(0.7));
         ctx.lineWidth = isA ? 1.8 : 1.1;
         ctx.beginPath(); ctx.arc(n.x, n.y, n.r + 3, 0, Math.PI * 2); ctx.stroke();
-        ctx.fillStyle = dim ? inkC(0.25) : (crystal ? '#557F9F' : (gilded ? '#E2C275' : '#fff'));
-        ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
+        if (abyssal) {
+          const bead = ctx.createRadialGradient(n.x - n.r * 0.38, n.y - n.r * 0.45, 0.4, n.x, n.y, n.r * 1.15);
+          bead.addColorStop(0, graphPalette.bead);
+          bead.addColorStop(0.22, graphPalette.beadCore);
+          bead.addColorStop(0.76, graphPalette.beadRim);
+          bead.addColorStop(1, 'rgba(' + graphPalette.edge + ',0.3)');
+          ctx.fillStyle = bead;
+          ctx.shadowColor = 'rgba(' + graphPalette.edge + ',' + (isA ? '0.72' : '0.3') + ')';
+          ctx.shadowBlur = isA ? 16 : 7;
+          ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = 'rgba(' + graphPalette.specular + ',' + (dim ? '0.28' : '0.82') + ')';
+          ctx.beginPath(); ctx.ellipse(n.x - n.r * 0.34, n.y - n.r * 0.4, n.r * 0.31, n.r * 0.18, -0.5, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.fillStyle = dim ? inkC(0.25) : (gilded ? '#E2C275' : '#fff');
+          ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
+        }
         ctx.font = 'italic 600 ' + ((i === hovered || i === selected) ? 15 : (W < 540 ? 11 : 13)) + 'px "Cormorant Garamond", Georgia, serif';
-        ctx.fillStyle = dim ? inkC(0.32) : (crystal ? '#2F5F82' : (gilded ? '#F4E8C8' : '#fff'));
+        ctx.fillStyle = dim ? inkC(0.32) : (gilded ? '#F4E8C8' : (abyssal ? 'rgba(' + graphPalette.ink + ',0.96)' : '#fff'));
         ctx.textAlign = 'center';
         ctx.fillText(SKILLS[i].n, n.x, n.y + n.r + 15);
       });
     }
     function loop(t) {
-      const dt = Math.min(40, t - lastT); lastT = t;
-      if (!pageHidden && onScreen) render(dt);
+      if (!pageHidden && onScreen && t - lastT >= 33) {
+        const dt = Math.min(40, t - lastT); lastT = t;
+        render(dt);
+      }
       requestAnimationFrame(loop);
     }
     new IntersectionObserver(en => { onScreen = en[0].isIntersecting; }).observe(canvas);
+    document.addEventListener('themechange', () => { if (RM) render(16); });
     resize();
     /* ResizeObserver + size check: no re-layout (and no node jitter) from mobile URL-bar scroll. */
     let rsT = 0, lw = W, lh = H;
@@ -883,15 +929,19 @@ body.menu-open{overflow:hidden}
     const root = document.documentElement;
     const KEY = 'lone-theme';
     const meta = document.querySelector('meta[name="theme-color"]');
-    const MODES = ['dark', 'gilded', 'crystal'];
-    const labels = { dark: 'Dark', gilded: 'Lotus', crystal: 'Crystal' };
-    const colors = { dark: '#000000', gilded: '#FAF6EF', crystal: '#FFFFFF' };
+    /* Theme cycle: Dark, Lotus, then Abyssal Archive. */
+    const MODES = ['dark', 'gilded', 'abyssal'];
+    const labels = { dark: 'Dark', gilded: 'Lotus', abyssal: 'Abyssal Archive' };
+    const colors = { dark: '#000000', gilded: '#FAF6EF', abyssal: '#06171C' };
     function apply(t, store) {
       root.setAttribute('data-theme', t);
+      root.setAttribute('data-mode', t);
       if (meta) meta.setAttribute('content', colors[t] || '#000000');
+      window.dispatchEvent(new Event('themechange'));
       $$('.theme-switch').forEach(b => {
         b.dataset.mode = t;
         const next = MODES[(MODES.indexOf(t) + 1) % MODES.length];
+        $('.theme-name', b).textContent = labels[t];
         b.setAttribute('aria-label', labels[t] + ' mode. Click to switch to ' + labels[next] + ' mode');
       });
       if (store) { try { localStorage.setItem(KEY, t); } catch (e) {} }

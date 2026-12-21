@@ -1,8 +1,8 @@
 # Ayush Lone — Portfolio
 
-A single-file, dependency-free portfolio. Everything lives in `index.html`
-(one `<style>` block in the head, one `<script>` block at the end of the body,
-JavaScript wrapped in an IIFE). No frameworks, no build step.
+A dependency-free portfolio. The page and JavaScript live in `index.html`;
+alternate theme styling lives in `assets/theme/gilded.css`. No frameworks or
+build step are required.
 
 ## Where to edit things
 
@@ -16,6 +16,15 @@ Open `index.html` and look at the top of the `<style>` block, in `:root`:
     --line      hairline borders
     --silver    archival certificate ornament (muted silver)
     --champagne archival certificate ornament (muted champagne-gold)
+
+### Visual modes
+The theme switch cycles through Dark, Lotus, and **Abyssal Archive**.
+Abyssal Archive is a submerged observatory: mineral-ink surfaces, sediment
+contours, refracted caustic light, copper survey marks, and glass-bead skill
+nodes. Its palette is defined by `:root[data-mode="abyssal"]` in
+`assets/theme/gilded.css`; the `--abyssal-*` tokens are shared across the
+navigation, graph, credentials, contact cards, and footer. The selected mode
+persists in local storage.
 
 ### Navigation
 Desktop links: search for `<ul class="nav-links">`.
