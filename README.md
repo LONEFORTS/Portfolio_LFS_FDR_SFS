@@ -18,13 +18,20 @@ Open `index.html` and look at the top of the `<style>` block, in `:root`:
     --champagne archival certificate ornament (muted champagne-gold)
 
 ### Visual modes
-The theme switch cycles through Dark, Lotus, and **Abyssal Archive**.
+The theme switch cycles through Dark, Lotus, **Abyssal Archive**, and
+**Vesper Frequency**.
 Abyssal Archive is a submerged observatory: mineral-ink surfaces, sediment
 contours, refracted caustic light, copper survey marks, and glass-bead skill
 nodes. Its palette is defined by `:root[data-mode="abyssal"]` in
 `assets/theme/gilded.css`; the `--abyssal-*` tokens are shared across the
 navigation, graph, credentials, contact cards, and footer. The selected mode
 persists in local storage.
+
+Vesper Frequency is a shortwave receiver at blue hour: lacquered plum panels,
+phosphor traces, an analog frequency dial, and a live readout. Its tuner
+reframes the portfolio's real skills, credentials, and contact links as
+stations; its receiver-log layout hides the node graph while selected. Its
+palette lives under `:root[data-mode="vesper"]` in the same theme stylesheet.
 
 ### Navigation
 Desktop links: search for `<ul class="nav-links">`.
