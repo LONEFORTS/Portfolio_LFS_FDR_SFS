@@ -22,7 +22,7 @@
 (function(){var t=null;try{t=localStorage.getItem('lone-theme')}catch(e){}
 if(t==='paper')t='gilded';
 if(t==='crystal'){t='abyssal';try{localStorage.setItem('lone-theme',t)}catch(e){}}
-if(t!=='gilded'&&t!=='dark'&&t!=='abyssal'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'gilded':'dark';}
+if(t!=='gilded'&&t!=='dark'&&t!=='abyssal'&&t!=='vesper'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'gilded':'dark';}
 document.documentElement.setAttribute('data-theme',t);
 document.documentElement.setAttribute('data-mode',t);})();
 </script>
@@ -289,9 +289,9 @@ body.menu-open{overflow:hidden}
         <circle cx="280" cy="-12" r="9" stroke="#B8893A" stroke-width=".6"/>
       </svg>
     </div>
-    <p class="hero-eyebrow">Ayush Lone &middot; Pursuing Diploma in Computer Engineering</p>
+    <p class="hero-eyebrow"><span class="hero-eyebrow-default">Ayush Lone &middot; Pursuing Diploma in Computer Engineering</span><span class="hero-eyebrow-vesper">VESPER FREQUENCY &middot; RECEIVER 04</span></p>
     <h1>Learning.<br><span class="gold">Building.</span></h1>
-    <div class="hero-cue" aria-hidden="true">OBSERVE THE PATH</div>
+    <div class="hero-cue" aria-hidden="true"><span class="hero-cue-default">OBSERVE THE PATH</span><span class="hero-cue-vesper">TUNE THE RECEIVER</span></div>
   </section>
 
   <div class="divider" aria-hidden="true"><span class="rule"></span><span class="motif"></span><span class="rule"></span></div>
@@ -331,10 +331,45 @@ body.menu-open{overflow:hidden}
   <section class="section" id="skills" aria-labelledby="skills-title">
     <div class="container">
       <div class="section-head reveal">
-        <p class="section-eyebrow">Neural Network &middot; The Cognitive Spine</p>
-        <h2 class="section-title" id="skills-title">The Proof of Concept</h2>
+        <p class="section-eyebrow"><span class="skills-heading-default">Neural Network &middot; The Cognitive Spine</span><span class="skills-heading-vesper">SHORTWAVE INDEX &middot; 14 STATIONS</span></p>
+        <h2 class="section-title" id="skills-title"><span class="skills-heading-default">The Proof of Concept</span><span class="skills-heading-vesper">Signals in the Static</span></h2>
       </div>
     </div>
+    <section class="vesper-console" id="vesperConsole" aria-label="Vesper Frequency shortwave receiver">
+      <div class="vesper-console-head">
+        <p class="vesper-console-kicker">Vesper Frequency <span>—</span> Shortwave Index</p>
+        <p class="vesper-live"><span aria-hidden="true"></span> RECEIVER READY</p>
+      </div>
+      <div class="vesper-receiver">
+        <div class="vesper-readout" aria-live="polite" aria-atomic="true">
+          <p class="vesper-station" id="vesperStation">SKILL BAND · STATION 01 / 14</p>
+          <h3 id="vesperTitle">C++</h3>
+          <p class="vesper-copy" id="vesperCopy">Systems programming, algorithm design, and memory-aware engineering.</p>
+          <p class="vesper-meta" id="vesperMeta">LINKED SIGNALS · JAVA, C, MACHINE LEARNING, ARTIFICIAL INTELLIGENCE</p>
+          <a class="vesper-action" id="vesperAction" href="#contact">Discuss this signal <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="vesper-meter">
+          <div class="vesper-meter-head"><span>PHOSPHOR TRACE</span><span id="vesperBandName">SKILL BAND</span></div>
+          <svg class="vesper-scope" viewBox="0 0 640 140" role="img" aria-label="Tuning waveform that changes with each selected station">
+            <path class="vesper-grid" d="M0 35H640M0 70H640M0 105H640M80 0V140M160 0V140M240 0V140M320 0V140M400 0V140M480 0V140M560 0V140"/>
+            <line class="vesper-zero" x1="0" y1="70" x2="640" y2="70"/>
+            <polyline class="vesper-wave" id="vesperWave" points="0,70 20,70 40,70 60,70 80,70 100,70 120,70 140,70 160,70 180,70 200,70 220,70 240,70 260,70 280,70 300,70 320,70 340,70 360,70 380,70 400,70 420,70 440,70 460,70 480,70 500,70 520,70 540,70 560,70 580,70 600,70 620,70 640,70"/>
+            <line class="vesper-needle" id="vesperNeedle" x1="0" y1="0" x2="0" y2="140"/>
+          </svg>
+          <div class="vesper-frequency"><span>FREQUENCY</span><output id="vesperFrequency" for="vesperTune">3.20 MHz</output></div>
+        </div>
+      </div>
+      <div class="vesper-band-row" role="group" aria-label="Receiver bands">
+        <button type="button" class="vesper-band" data-band="skills" aria-pressed="true">Skills <span>14</span></button>
+        <button type="button" class="vesper-band" data-band="archive" aria-pressed="false">Archive <span>7</span></button>
+        <button type="button" class="vesper-band" data-band="contact" aria-pressed="false">Open channel <span>4</span></button>
+      </div>
+      <div class="vesper-tuner">
+        <label for="vesperTune"><span>PRECISION TUNER</span><span class="vesper-tuner-help">Drag the dial or use arrow keys</span></label>
+        <input type="range" id="vesperTune" min="0" max="13" step="1" value="0" aria-valuetext="C++ skill station, 3.20 MHz">
+        <div class="vesper-scale" aria-hidden="true"><span>LOW SIGNAL</span><span>HIGH SIGNAL</span></div>
+      </div>
+    </section>
     <div class="neural-wrap reveal">
       <p class="neural-hint">DRAG A NODE &middot; HOVER TO TRACE &middot; CLICK TO READ</p>
       <canvas id="neural" tabindex="0" role="img" aria-label="Interactive interconnected map of fourteen skills. Languages, machine intelligence, the web platform and the human disciplines all connect to one another. The fourteen skill controls below provide the same network as text and can be used to explore it."></canvas>
@@ -530,7 +565,7 @@ body.menu-open{overflow:hidden}
   (function () {
     const canvas = $('#starfield'); if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    let W, H, stars = [], meteors = [], lastW = 0, lastH = 0, lastF = 0;
+    let W, H, stars = [], meteors = [], lastW = 0, lastH = 0, lastF = 0, frame = 0;
     function resize() {
       W = window.innerWidth; H = window.innerHeight; lastW = W; lastH = H;
       canvas.width = W * DPR; canvas.height = H * DPR;
@@ -564,19 +599,33 @@ body.menu-open{overflow:hidden}
     }
     const isStillMode = () => {
       const mode = document.documentElement.getAttribute('data-theme');
-      return mode === 'gilded' || mode === 'abyssal';
+      return mode === 'gilded' || mode === 'abyssal' || mode === 'vesper';
     };
     function loop(t) {
-      if (!pageHidden && !isStillMode() && t - lastF >= 33) { lastF = t; draw(); }
-      if (!RM) requestAnimationFrame(loop);
+      frame = 0;
+      if (pageHidden || RM || isStillMode()) return;
+      if (t - lastF >= 33) { lastF = t; draw(); }
+      frame = requestAnimationFrame(loop);
     }
+    function syncLoop() {
+      if (pageHidden || RM || isStillMode()) {
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+        if (RM && !pageHidden && !isStillMode()) draw();
+        return;
+      }
+      if (!frame) frame = requestAnimationFrame(loop);
+    }
+    document.addEventListener('visibilitychange', syncLoop);
+    document.addEventListener('themechange', syncLoop);
     window.addEventListener('resize', () => {
       /* Mobile URL-bar show/hide fires resize on every scroll; ignore height-only nudges. */
       if (window.innerWidth === lastW && Math.abs(window.innerHeight - lastH) < 150) return;
       resize(); if (RM) draw();
     });
     resize();
-    if (RM) draw(); else requestAnimationFrame(loop);
+    if (RM) draw();
+    syncLoop();
   })();
 
   /* ================= NEURAL NETWORK ================= */
@@ -603,13 +652,122 @@ body.menu-open{overflow:hidden}
   const ADJ = SKILLS.map(() => []);
   E.forEach(([a, b]) => { ADJ[a].push(b); ADJ[b].push(a); });
 
+  /* Vesper Frequency turns skills, credentials, and contact links into tunable stations. */
+  (function () {
+    const root = $('#vesperConsole');
+    if (!root) return;
+    const tune = $('#vesperTune');
+    const station = $('#vesperStation');
+    const title = $('#vesperTitle');
+    const copy = $('#vesperCopy');
+    const meta = $('#vesperMeta');
+    const action = $('#vesperAction');
+    const frequency = $('#vesperFrequency');
+    const bandName = $('#vesperBandName');
+    const wave = $('#vesperWave');
+    const needle = $('#vesperNeedle');
+    const bands = {
+      skills: {
+        label: 'SKILL BAND',
+        start: 3.2,
+        step: 0.49,
+        items: SKILLS.map((skill, index) => ({
+          title: skill.n,
+          copy: skill.d,
+          meta: 'LINKED SIGNALS · ' + (ADJ[index].map(i => SKILLS[i].n).join(', ') || 'Independent station'),
+          href: '#contact',
+          action: 'Discuss this signal'
+        }))
+      },
+      archive: {
+        label: 'ARCHIVE BAND',
+        start: 10.4,
+        step: 0.31,
+        items: $$('.cred').map((entry) => ({
+          title: $('.cred-title', entry).textContent.trim(),
+          copy: $('.cred-issuer', entry).textContent.trim(),
+          meta: 'ISSUED · ' + $('time', entry).textContent.trim() + ' · CREDENTIAL RECORD',
+          href: '#' + entry.id,
+          action: 'Open this credential'
+        }))
+      },
+      contact: {
+        label: 'OPEN CHANNEL',
+        start: 12.9,
+        step: 0.23,
+        items: $$('.c-card').map((card) => ({
+          title: $('.c-label', card).textContent.trim(),
+          copy: $('.c-val', card).textContent.trim(),
+          meta: 'DIRECT CHANNEL · ' + $('.c-label', card).textContent.trim().toUpperCase(),
+          href: card.href,
+          action: 'Open this channel',
+          external: card.target === '_blank'
+        }))
+      }
+    };
+    const indexes = { skills: 0, archive: 0, contact: 0 };
+    let activeBand = 'skills';
+
+    function render() {
+      const band = bands[activeBand];
+      const index = indexes[activeBand];
+      const item = band.items[index];
+      const last = band.items.length - 1;
+      const hz = (band.start + index * band.step).toFixed(2);
+      const stationNumber = String(index + 1).padStart(2, '0');
+      const stationTotal = String(band.items.length).padStart(2, '0');
+      const ratio = last ? index / last : 0;
+      station.textContent = band.label + ' · STATION ' + stationNumber + ' / ' + stationTotal;
+      title.textContent = item.title;
+      copy.textContent = item.copy;
+      meta.textContent = item.meta;
+      bandName.textContent = band.label;
+      frequency.textContent = hz + ' MHz';
+      tune.max = String(last);
+      tune.value = String(index);
+      tune.setAttribute('aria-valuetext', item.title + ', station ' + (index + 1) + ' of ' + band.items.length + ', ' + hz + ' megahertz');
+      action.href = item.href;
+      action.firstChild.nodeValue = item.action + ' ';
+      action.hidden = false;
+      if (item.external) {
+        action.target = '_blank';
+        action.rel = 'noopener noreferrer';
+      } else {
+        action.removeAttribute('target');
+        action.removeAttribute('rel');
+      }
+      const x = 28 + ratio * 584;
+      needle.setAttribute('x1', x.toFixed(1));
+      needle.setAttribute('x2', x.toFixed(1));
+      const points = [];
+      for (let i = 0; i <= 32; i++) {
+        const px = i * 20;
+        const py = 70 + Math.sin((i + index * 0.63) * 0.72) * 25 + Math.sin((i * 0.29 + index) * 1.7) * 12;
+        points.push(px + ',' + py.toFixed(1));
+      }
+      wave.setAttribute('points', points.join(' '));
+      $$('.vesper-band').forEach(button => button.setAttribute('aria-pressed', button.dataset.band === activeBand ? 'true' : 'false'));
+    }
+
+    $$('.vesper-band').forEach(button => button.addEventListener('click', () => {
+      activeBand = button.dataset.band;
+      indexes[activeBand] = 0;
+      render();
+    }));
+    tune.addEventListener('input', () => {
+      indexes[activeBand] = Number(tune.value);
+      render();
+    });
+    render();
+  })();
+
   (function () {
     const canvas = $('#neural'); if (!canvas) return;
     const ctx = canvas.getContext('2d');
     const detail = $('#detail');
     let nodes = [], W = 0, H = 0, hovered = -1, selected = -1, dragging = -1, dragMoved = 0;
     let mouse = { x: -9999, y: -9999, inside: false };
-    let lastT = performance.now(), onScreen = false;
+    let lastT = performance.now(), onScreen = false, graphFrame = 0;
     const modeNow = () => document.documentElement.getAttribute('data-theme') || 'dark';
     const isGilded = () => modeNow() === 'gilded';
     const isAbyssal = () => modeNow() === 'abyssal';
@@ -809,14 +967,34 @@ body.menu-open{overflow:hidden}
       });
     }
     function loop(t) {
-      if (!pageHidden && onScreen && t - lastT >= 33) {
+      graphFrame = 0;
+      if (!shouldRunGraph()) return;
+      if (t - lastT >= 33) {
         const dt = Math.min(40, t - lastT); lastT = t;
         render(dt);
       }
-      requestAnimationFrame(loop);
+      graphFrame = requestAnimationFrame(loop);
     }
-    new IntersectionObserver(en => { onScreen = en[0].isIntersecting; }).observe(canvas);
-    document.addEventListener('themechange', () => { if (RM) render(16); });
+    function shouldRunGraph() {
+      return !RM && !pageHidden && onScreen && modeNow() !== 'vesper';
+    }
+    function syncGraphLoop() {
+      if (shouldRunGraph()) {
+        if (!graphFrame) {
+          lastT = performance.now();
+          graphFrame = requestAnimationFrame(loop);
+        }
+      } else if (graphFrame) {
+        cancelAnimationFrame(graphFrame);
+        graphFrame = 0;
+      }
+    }
+    new IntersectionObserver(en => { onScreen = en[0].isIntersecting; syncGraphLoop(); }).observe(canvas);
+    document.addEventListener('visibilitychange', syncGraphLoop);
+    document.addEventListener('themechange', () => {
+      if (RM) render(16);
+      syncGraphLoop();
+    });
     resize();
     /* ResizeObserver + size check: no re-layout (and no node jitter) from mobile URL-bar scroll. */
     let rsT = 0, lw = W, lh = H;
@@ -828,7 +1006,8 @@ body.menu-open{overflow:hidden}
       }, 120);
     }).observe(canvas);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (RM) render(16); });
-    if (RM) render(16); else { lastT = performance.now(); requestAnimationFrame(loop); }
+    if (RM) render(16);
+    syncGraphLoop();
   })();
 
   /* ================= COGNITIVE SPINE ================= */
@@ -929,10 +1108,10 @@ body.menu-open{overflow:hidden}
     const root = document.documentElement;
     const KEY = 'lone-theme';
     const meta = document.querySelector('meta[name="theme-color"]');
-    /* Theme cycle: Dark, Lotus, then Abyssal Archive. */
-    const MODES = ['dark', 'gilded', 'abyssal'];
-    const labels = { dark: 'Dark', gilded: 'Lotus', abyssal: 'Abyssal Archive' };
-    const colors = { dark: '#000000', gilded: '#FAF6EF', abyssal: '#06171C' };
+    /* Theme cycle: Dark, Lotus, Abyssal Archive, and Vesper Frequency. */
+    const MODES = ['dark', 'gilded', 'abyssal', 'vesper'];
+    const labels = { dark: 'Dark', gilded: 'Lotus', abyssal: 'Abyssal Archive', vesper: 'Vesper Frequency' };
+    const colors = { dark: '#000000', gilded: '#FAF6EF', abyssal: '#06171C', vesper: '#241A27' };
     function apply(t, store) {
       root.setAttribute('data-theme', t);
       root.setAttribute('data-mode', t);
