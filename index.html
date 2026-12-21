@@ -21,7 +21,7 @@
 /* Theme boot — runs before first paint to avoid flash of wrong theme */
 (function(){var t=null;try{t=localStorage.getItem('lone-theme')}catch(e){}
 if(t==='paper')t='gilded';
-if(t!=='gilded'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'gilded':'dark';}
+if(t!=='gilded'&&t!=='dark'&&t!=='crystal'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'gilded':'dark';}
 document.documentElement.setAttribute('data-theme',t);})();
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23fff' text-anchor='middle'%3EAL%3C/text%3E%3C/svg%3E">
@@ -250,8 +250,8 @@ body.menu-open{overflow:hidden}
       <li><a href="#credentials" data-section="credentials">Credentials</a></li>
       <li><a href="#contact" data-section="contact">Contact</a></li>
     </ul>
-    <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Switch between dark and lotus visual mode">
-      <span class="sw-l" aria-hidden="true">Dark</span><span class="sw-thumb" aria-hidden="true"></span><span class="sw-r" aria-hidden="true">LOTUS</span>
+    <button type="button" class="theme-switch" role="button" data-mode="dark" aria-label="Dark mode. Click to switch to Lotus mode">
+      <span class="sw-d" aria-hidden="true">Dark</span><span class="sw-thumb" aria-hidden="true"></span><span class="sw-g" aria-hidden="true">Lotus</span><span class="sw-c" aria-hidden="true">Crystal</span>
     </button>
     <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
       <span></span><span></span><span></span>
@@ -264,8 +264,8 @@ body.menu-open{overflow:hidden}
   <a href="#skills">Skills</a>
   <a href="#credentials">Credentials</a>
   <a href="#contact">Contact</a>
-  <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="Switch between dark and lotus visual mode">
-    <span class="sw-l" aria-hidden="true">Dark</span><span class="sw-thumb" aria-hidden="true"></span><span class="sw-r" aria-hidden="true">LOTUS</span>
+  <button type="button" class="theme-switch" role="button" data-mode="dark" aria-label="Dark mode. Click to switch to Lotus mode">
+    <span class="sw-d" aria-hidden="true">Dark</span><span class="sw-thumb" aria-hidden="true"></span><span class="sw-g" aria-hidden="true">Lotus</span><span class="sw-c" aria-hidden="true">Crystal</span>
   </button>
 </div>
 
@@ -560,9 +560,12 @@ body.menu-open{overflow:hidden}
       }
       ctx.globalAlpha = 1;
     }
-    const isGildedNow = () => document.documentElement.getAttribute('data-theme') === 'gilded';
+    const isLightNow = () => {
+      const mode = document.documentElement.getAttribute('data-theme');
+      return mode === 'gilded' || mode === 'crystal';
+    };
     function loop(t) {
-      if (!pageHidden && !isGildedNow() && t - lastF > 30) { lastF = t; draw(); }
+      if (!pageHidden && !isLightNow() && t - lastF > 30) { lastF = t; draw(); }
       if (!RM) requestAnimationFrame(loop);
     }
     window.addEventListener('resize', () => {
@@ -605,9 +608,11 @@ body.menu-open{overflow:hidden}
     let nodes = [], W = 0, H = 0, hovered = -1, selected = -1, dragging = -1, dragMoved = 0;
     let mouse = { x: -9999, y: -9999, inside: false };
     let lastT = performance.now(), onScreen = false;
-    const isGilded = () => document.documentElement.getAttribute('data-theme') === 'gilded';
-    const inkC = a => isGilded() ? 'rgba(244,232,200,' + a + ')' : 'rgba(255,255,255,' + a + ')';
-    const goldC = a => isGilded() ? 'rgba(222,184,96,' + a + ')' : 'rgba(255,255,255,' + a + ')';
+    const modeNow = () => document.documentElement.getAttribute('data-theme') || 'dark';
+    const isGilded = () => modeNow() === 'gilded';
+    const isCrystal = () => modeNow() === 'crystal';
+    const inkC = a => isGilded() ? 'rgba(244,232,200,' + a + ')' : (isCrystal() ? 'rgba(57,96,125,' + a + ')' : 'rgba(255,255,255,' + a + ')');
+    const goldC = a => isGilded() ? 'rgba(222,184,96,' + a + ')' : (isCrystal() ? 'rgba(85,127,159,' + a + ')' : 'rgba(255,255,255,' + a + ')');
 
     function layout(keep) {
       const cols = W < 540 ? 2 : (W > 900 ? 4 : 3), rows = Math.ceil(SKILLS.length / cols);
@@ -715,6 +720,7 @@ body.menu-open{overflow:hidden}
     function render(dt) {
       ctx.clearRect(0, 0, W, H);
       const gilded = isGilded();
+      const crystal = isCrystal();
       if (dragging < 0 && mouse.inside) hovered = hit(mouse.x, mouse.y); else if (!mouse.inside) hovered = -1;
       nodes.forEach((n, i) => {
         if (!n.held && !RM) {
@@ -751,10 +757,10 @@ body.menu-open{overflow:hidden}
         ctx.strokeStyle = dim ? inkC(0.16) : (gilded ? goldC(0.9) : inkC(0.7));
         ctx.lineWidth = isA ? 1.8 : 1.1;
         ctx.beginPath(); ctx.arc(n.x, n.y, n.r + 3, 0, Math.PI * 2); ctx.stroke();
-        ctx.fillStyle = dim ? inkC(0.25) : (gilded ? '#E2C275' : '#fff');
+        ctx.fillStyle = dim ? inkC(0.25) : (crystal ? '#557F9F' : (gilded ? '#E2C275' : '#fff'));
         ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
         ctx.font = 'italic 600 ' + ((i === hovered || i === selected) ? 15 : (W < 540 ? 11 : 13)) + 'px "Cormorant Garamond", Georgia, serif';
-        ctx.fillStyle = dim ? inkC(0.32) : (gilded ? '#F4E8C8' : '#fff');
+        ctx.fillStyle = dim ? inkC(0.32) : (crystal ? '#2F5F82' : (gilded ? '#F4E8C8' : '#fff'));
         ctx.textAlign = 'center';
         ctx.fillText(SKILLS[i].n, n.x, n.y + n.r + 15);
       });
@@ -877,14 +883,22 @@ body.menu-open{overflow:hidden}
     const root = document.documentElement;
     const KEY = 'lone-theme';
     const meta = document.querySelector('meta[name="theme-color"]');
+    const MODES = ['dark', 'gilded', 'crystal'];
+    const labels = { dark: 'Dark', gilded: 'Lotus', crystal: 'Crystal' };
+    const colors = { dark: '#000000', gilded: '#FAF6EF', crystal: '#FFFFFF' };
     function apply(t, store) {
       root.setAttribute('data-theme', t);
-      if (meta) meta.setAttribute('content', t === 'gilded' ? '#FAF6EF' : '#000000');
-      $$('.theme-switch').forEach(b => b.setAttribute('aria-checked', t === 'gilded' ? 'true' : 'false'));
+      if (meta) meta.setAttribute('content', colors[t] || '#000000');
+      $$('.theme-switch').forEach(b => {
+        b.dataset.mode = t;
+        const next = MODES[(MODES.indexOf(t) + 1) % MODES.length];
+        b.setAttribute('aria-label', labels[t] + ' mode. Click to switch to ' + labels[next] + ' mode');
+      });
       if (store) { try { localStorage.setItem(KEY, t); } catch (e) {} }
     }
     function toggle() {
-      const next = root.getAttribute('data-theme') === 'gilded' ? 'dark' : 'gilded';
+      const current = root.getAttribute('data-theme') || 'dark';
+      const next = MODES[(MODES.indexOf(current) + 1) % MODES.length];
       /* One cheap cross-fade of a snapshot instead of transitioning every element. */
       if (document.startViewTransition && !RM) document.startViewTransition(() => apply(next, true));
       else apply(next, true);
