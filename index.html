@@ -22,7 +22,7 @@
 (function(){var t=null;try{t=localStorage.getItem('lone-theme')}catch(e){}
 if(t==='paper')t='gilded';
 if(t==='crystal'){t='abyssal';try{localStorage.setItem('lone-theme',t)}catch(e){}}
-if(t!=='gilded'&&t!=='dark'&&t!=='abyssal'&&t!=='vesper'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'gilded':'dark';}
+if(t!=='gilded'&&t!=='dark'&&t!=='abyssal'&&t!=='vesper'&&t!=='jamdani'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'gilded':'dark';}
 document.documentElement.setAttribute('data-theme',t);
 document.documentElement.setAttribute('data-mode',t);})();
 </script>
@@ -289,9 +289,9 @@ body.menu-open{overflow:hidden}
         <circle cx="280" cy="-12" r="9" stroke="#B8893A" stroke-width=".6"/>
       </svg>
     </div>
-    <p class="hero-eyebrow"><span class="hero-eyebrow-default">Ayush Lone &middot; Pursuing Diploma in Computer Engineering</span><span class="hero-eyebrow-vesper">VESPER FREQUENCY &middot; RECEIVER 04</span></p>
+    <p class="hero-eyebrow"><span class="hero-eyebrow-default">Ayush Lone &middot; Pursuing Diploma in Computer Engineering</span><span class="hero-eyebrow-vesper">VESPER FREQUENCY &middot; RECEIVER 04</span><span class="hero-eyebrow-jamdani">JAMDANI RIVERLOOM &middot; A PRACTICE IN THREAD</span></p>
     <h1>Learning.<br><span class="gold">Building.</span></h1>
-    <div class="hero-cue" aria-hidden="true"><span class="hero-cue-default">OBSERVE THE PATH</span><span class="hero-cue-vesper">TUNE THE RECEIVER</span></div>
+    <div class="hero-cue" aria-hidden="true"><span class="hero-cue-default">OBSERVE THE PATH</span><span class="hero-cue-vesper">TUNE THE RECEIVER</span><span class="hero-cue-jamdani">FOLLOW THE WEFT</span></div>
   </section>
 
   <div class="divider" aria-hidden="true"><span class="rule"></span><span class="motif"></span><span class="rule"></span></div>
@@ -331,8 +331,8 @@ body.menu-open{overflow:hidden}
   <section class="section" id="skills" aria-labelledby="skills-title">
     <div class="container">
       <div class="section-head reveal">
-        <p class="section-eyebrow"><span class="skills-heading-default">Neural Network &middot; The Cognitive Spine</span><span class="skills-heading-vesper">SHORTWAVE INDEX &middot; 14 STATIONS</span></p>
-        <h2 class="section-title" id="skills-title"><span class="skills-heading-default">The Proof of Concept</span><span class="skills-heading-vesper">Signals in the Static</span></h2>
+        <p class="section-eyebrow"><span class="skills-heading-default">Neural Network &middot; The Cognitive Spine</span><span class="skills-heading-vesper">SHORTWAVE INDEX &middot; 14 STATIONS</span><span class="skills-heading-jamdani">THREADS OF PRACTICE &middot; 14 MOTIFS</span></p>
+        <h2 class="section-title" id="skills-title"><span class="skills-heading-default">The Proof of Concept</span><span class="skills-heading-vesper">Signals in the Static</span><span class="skills-heading-jamdani">A Practice, Woven</span></h2>
       </div>
     </div>
     <section class="vesper-console" id="vesperConsole" aria-label="Vesper Frequency shortwave receiver">
@@ -369,6 +369,33 @@ body.menu-open{overflow:hidden}
         <input type="range" id="vesperTune" min="0" max="13" step="1" value="0" aria-valuetext="C++ skill station, 3.20 MHz">
         <div class="vesper-scale" aria-hidden="true"><span>LOW SIGNAL</span><span>HIGH SIGNAL</span></div>
       </div>
+    </section>
+    <section class="jamdani-loom" id="jamdaniLoom" aria-label="Jamdani Riverloom interactive textile index">
+      <div class="jamdani-loom-head">
+        <p class="jamdani-kicker">Jamdani Riverloom <span>·</span> woven index</p>
+        <p class="jamdani-instruction">Choose a thread; its neighboring work comes into pattern.</p>
+      </div>
+      <div class="jamdani-collections" role="group" aria-label="Choose a woven collection">
+        <button type="button" class="jamdani-collection" data-collection="skills" aria-pressed="true">Practice <span>14 threads</span></button>
+        <button type="button" class="jamdani-collection" data-collection="credentials" aria-pressed="false">Imprints <span>07 records</span></button>
+        <button type="button" class="jamdani-collection" data-collection="contact" aria-pressed="false">Selvage <span>04 channels</span></button>
+      </div>
+      <div class="jamdani-loom-body">
+        <div class="jamdani-cloth">
+          <div class="jamdani-cloth-top"><span id="jamdaniCollectionTitle">SKILL THREADS</span><span id="jamdaniCount">14 motifs</span></div>
+          <div class="jamdani-weave" id="jamdaniWeave" role="group" aria-label="Select a woven skill"></div>
+          <p class="jamdani-cloth-note">A hand-inlaid pattern, thread by thread</p>
+        </div>
+        <article class="jamdani-cartouche" aria-live="polite" aria-atomic="true">
+          <p class="jamdani-detail-kicker" id="jamdaniDetailKicker">THREAD 01 · PRACTICE</p>
+          <h3 id="jamdaniTitle">C++</h3>
+          <p class="jamdani-description" id="jamdaniDescription">Systems programming, algorithm design, and memory-aware engineering.</p>
+          <p class="jamdani-meta" id="jamdaniMeta">FOUR RELATED THREADS</p>
+          <div class="jamdani-related" id="jamdaniRelated" aria-label="Related threads"></div>
+          <a class="jamdani-action" id="jamdaniAction" href="#contact">Trace this thread <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <p class="jamdani-colophon">WARP · KNOWLEDGE <span>—</span> WEFT · CONNECTION <span>—</span> SELVAGE · CONVERSATION</p>
     </section>
     <div class="neural-wrap reveal">
       <p class="neural-hint">DRAG A NODE &middot; HOVER TO TRACE &middot; CLICK TO READ</p>
@@ -575,6 +602,11 @@ body.menu-open{overflow:hidden}
         a: Math.random() * 0.5 + 0.08, ph: Math.random() * Math.PI * 2, ts: Math.random() * 0.002 + 0.0005
       }));
     }
+    function clear() {
+      canvas.width = 0; canvas.height = 0;
+      W = H = lastW = lastH = 0;
+      stars = []; meteors = [];
+    }
     function draw() {
       ctx.clearRect(0, 0, W, H);
       for (const s of stars) {
@@ -599,7 +631,7 @@ body.menu-open{overflow:hidden}
     }
     const isStillMode = () => {
       const mode = document.documentElement.getAttribute('data-theme');
-      return mode === 'gilded' || mode === 'abyssal' || mode === 'vesper';
+      return mode === 'gilded' || mode === 'abyssal' || mode === 'vesper' || mode === 'jamdani';
     };
     function loop(t) {
       frame = 0;
@@ -611,9 +643,11 @@ body.menu-open{overflow:hidden}
       if (pageHidden || RM || isStillMode()) {
         if (frame) cancelAnimationFrame(frame);
         frame = 0;
-        if (RM && !pageHidden && !isStillMode()) draw();
+        if (isStillMode()) clear();
+        else if (RM && !pageHidden) { if (!W || !H) resize(); draw(); }
         return;
       }
+      if (!W || !H) resize();
       if (!frame) frame = requestAnimationFrame(loop);
     }
     document.addEventListener('visibilitychange', syncLoop);
@@ -621,6 +655,7 @@ body.menu-open{overflow:hidden}
     window.addEventListener('resize', () => {
       /* Mobile URL-bar show/hide fires resize on every scroll; ignore height-only nudges. */
       if (window.innerWidth === lastW && Math.abs(window.innerHeight - lastH) < 150) return;
+      if (isStillMode()) return;
       resize(); if (RM) draw();
     });
     resize();
@@ -761,13 +796,128 @@ body.menu-open{overflow:hidden}
     render();
   })();
 
+  /* Jamdani Riverloom lays skills, credentials, and contact into a hand-woven index. */
+  (function () {
+    const root = $('#jamdaniLoom');
+    if (!root) return;
+    const weave = $('#jamdaniWeave');
+    const title = $('#jamdaniTitle');
+    const description = $('#jamdaniDescription');
+    const kicker = $('#jamdaniDetailKicker');
+    const meta = $('#jamdaniMeta');
+    const related = $('#jamdaniRelated');
+    const action = $('#jamdaniAction');
+    const collectionTitle = $('#jamdaniCollectionTitle');
+    const count = $('#jamdaniCount');
+    const collectionNames = {
+      skills: { title: 'SKILL THREADS', label: 'PRACTICE' },
+      credentials: { title: 'DATED IMPRESSIONS', label: 'IMPRINTS' },
+      contact: { title: 'OPEN SELVAGE', label: 'SELVAGE' }
+    };
+    const collections = {
+      skills: SKILLS.map((skill, index) => ({
+        title: skill.n,
+        copy: skill.d,
+        related: ADJ[index].map(i => ({ title: SKILLS[i].n, index: i })),
+        meta: ADJ[index].length + ' RELATED THREAD' + (ADJ[index].length === 1 ? '' : 'S'),
+        href: '#contact',
+        action: 'Trace this thread'
+      })),
+      credentials: $$('.cred').map(entry => ({
+        title: $('.cred-title', entry).textContent.trim(),
+        copy: $('.cred-issuer', entry).textContent.trim(),
+        related: [],
+        meta: 'ISSUED ' + $('time', entry).textContent.trim().toUpperCase(),
+        href: '#' + entry.id,
+        action: 'View this impression'
+      })),
+      contact: $$('.c-card').map(card => ({
+        title: $('.c-label', card).textContent.trim(),
+        copy: $('.c-val', card).textContent.trim(),
+        related: [],
+        meta: 'A DIRECT THREAD TO ' + $('.c-label', card).textContent.trim().toUpperCase(),
+        href: card.href,
+        action: 'Open this channel',
+        external: card.target === '_blank'
+      }))
+    };
+    let activeCollection = 'skills';
+    let activeIndex = 0;
+
+    function select(index) {
+      const entries = collections[activeCollection];
+      activeIndex = Math.max(0, Math.min(index, entries.length - 1));
+      const item = entries[activeIndex];
+      kicker.textContent = 'THREAD ' + String(activeIndex + 1).padStart(2, '0') + ' · ' + collectionNames[activeCollection].label;
+      title.textContent = item.title;
+      description.textContent = item.copy;
+      meta.textContent = item.meta;
+      action.href = item.href;
+      action.firstChild.nodeValue = item.action + ' ';
+      if (item.external) {
+        action.target = '_blank';
+        action.rel = 'noopener noreferrer';
+      } else {
+        action.removeAttribute('target');
+        action.removeAttribute('rel');
+      }
+      weave.querySelectorAll('.jamdani-thread').forEach((button, buttonIndex) => {
+        button.setAttribute('aria-pressed', buttonIndex === activeIndex ? 'true' : 'false');
+        button.classList.toggle('is-related', item.related.some(thread => thread.index === buttonIndex));
+      });
+      related.replaceChildren();
+      item.related.forEach(thread => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'jamdani-neighbor';
+        button.textContent = thread.title;
+        button.addEventListener('click', () => select(thread.index));
+        related.append(button);
+      });
+      related.hidden = item.related.length === 0;
+      root.dataset.selected = String(activeIndex);
+    }
+
+    function renderCollection(name) {
+      activeCollection = name;
+      activeIndex = 0;
+      const entries = collections[name];
+      collectionTitle.textContent = collectionNames[name].title;
+      count.textContent = String(entries.length).padStart(2, '0') + (name === 'skills' ? ' motifs' : ' pieces');
+      weave.setAttribute('aria-label', 'Select a ' + (name === 'skills' ? 'skill thread' : name === 'credentials' ? 'credential' : 'contact channel'));
+      weave.replaceChildren();
+      entries.forEach((item, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'jamdani-thread';
+        button.dataset.thread = String(index);
+        button.setAttribute('aria-pressed', index === 0 ? 'true' : 'false');
+        button.setAttribute('aria-label', item.title + (name === 'skills' ? ', skill thread ' : ', ') + (index + 1) + ' of ' + entries.length);
+        const number = document.createElement('span');
+        number.className = 'jamdani-thread-number';
+        number.textContent = String(index + 1).padStart(2, '0');
+        const label = document.createElement('span');
+        label.className = 'jamdani-thread-label';
+        label.textContent = item.title;
+        button.append(number, label);
+        button.addEventListener('click', () => select(index));
+        weave.append(button);
+      });
+      $$('.jamdani-collection').forEach(button => button.setAttribute('aria-pressed', button.dataset.collection === name ? 'true' : 'false'));
+      select(0);
+    }
+
+    $$('.jamdani-collection').forEach(button => button.addEventListener('click', () => renderCollection(button.dataset.collection)));
+    renderCollection(activeCollection);
+  })();
+
   (function () {
     const canvas = $('#neural'); if (!canvas) return;
     const ctx = canvas.getContext('2d');
     const detail = $('#detail');
     let nodes = [], W = 0, H = 0, hovered = -1, selected = -1, dragging = -1, dragMoved = 0;
     let mouse = { x: -9999, y: -9999, inside: false };
-    let lastT = performance.now(), onScreen = false, graphFrame = 0;
+    let lastT = performance.now(), onScreen = false, graphFrame = 0, graphSuspended = false;
     const modeNow = () => document.documentElement.getAttribute('data-theme') || 'dark';
     const isGilded = () => modeNow() === 'gilded';
     const isAbyssal = () => modeNow() === 'abyssal';
@@ -821,7 +971,14 @@ body.menu-open{overflow:hidden}
       canvas.width = W * DPR; canvas.height = H * DPR;
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       layout(nodes.length > 0);
-      if (RM) render(16);
+      if (RM && modeNow() !== 'vesper' && modeNow() !== 'jamdani') render(16);
+    }
+    function clearGraph() {
+      canvas.width = 0; canvas.height = 0;
+      W = H = 0; nodes = [];
+      hovered = selected = dragging = -1;
+      mouse.inside = false;
+      if (detail) detail.classList.remove('show');
     }
 
     function hit(x, y) {
@@ -976,9 +1133,23 @@ body.menu-open{overflow:hidden}
       graphFrame = requestAnimationFrame(loop);
     }
     function shouldRunGraph() {
-      return !RM && !pageHidden && onScreen && modeNow() !== 'vesper';
+      return !RM && !pageHidden && onScreen && modeNow() !== 'vesper' && modeNow() !== 'jamdani';
     }
     function syncGraphLoop() {
+      const inactiveMode = modeNow() === 'vesper' || modeNow() === 'jamdani';
+      if (inactiveMode) {
+        if (graphFrame) cancelAnimationFrame(graphFrame);
+        graphFrame = 0;
+        if (!graphSuspended) {
+          clearGraph();
+          graphSuspended = true;
+        }
+        return;
+      }
+      if (graphSuspended) {
+        graphSuspended = false;
+        resize();
+      }
       if (shouldRunGraph()) {
         if (!graphFrame) {
           lastT = performance.now();
@@ -992,8 +1163,8 @@ body.menu-open{overflow:hidden}
     new IntersectionObserver(en => { onScreen = en[0].isIntersecting; syncGraphLoop(); }).observe(canvas);
     document.addEventListener('visibilitychange', syncGraphLoop);
     document.addEventListener('themechange', () => {
-      if (RM) render(16);
       syncGraphLoop();
+      if (RM && modeNow() !== 'vesper' && modeNow() !== 'jamdani') render(16);
     });
     resize();
     /* ResizeObserver + size check: no re-layout (and no node jitter) from mobile URL-bar scroll. */
@@ -1001,12 +1172,13 @@ body.menu-open{overflow:hidden}
     new ResizeObserver(() => {
       clearTimeout(rsT);
       rsT = setTimeout(() => {
+        if (modeNow() === 'vesper' || modeNow() === 'jamdani') { lw = lh = 0; return; }
         const r = canvas.getBoundingClientRect();
         if (Math.abs(r.width - lw) > 1 || Math.abs(r.height - lh) > 1) { lw = r.width; lh = r.height; resize(); }
       }, 120);
     }).observe(canvas);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (RM) render(16); });
-    if (RM) render(16);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (RM && modeNow() !== 'vesper' && modeNow() !== 'jamdani') render(16); });
+    if (RM && modeNow() !== 'vesper' && modeNow() !== 'jamdani') render(16);
     syncGraphLoop();
   })();
 
@@ -1108,15 +1280,15 @@ body.menu-open{overflow:hidden}
     const root = document.documentElement;
     const KEY = 'lone-theme';
     const meta = document.querySelector('meta[name="theme-color"]');
-    /* Theme cycle: Dark, Lotus, Abyssal Archive, and Vesper Frequency. */
-    const MODES = ['dark', 'gilded', 'abyssal', 'vesper'];
-    const labels = { dark: 'Dark', gilded: 'Lotus', abyssal: 'Abyssal Archive', vesper: 'Vesper Frequency' };
-    const colors = { dark: '#000000', gilded: '#FAF6EF', abyssal: '#06171C', vesper: '#241A27' };
+    /* Theme cycle: Dark, Lotus, Abyssal Archive, Vesper Frequency, and Jamdani Riverloom. */
+    const MODES = ['dark', 'gilded', 'abyssal', 'vesper', 'jamdani'];
+    const labels = { dark: 'Dark', gilded: 'Lotus', abyssal: 'Abyssal Archive', vesper: 'Vesper Frequency', jamdani: 'Jamdani Riverloom' };
+    const colors = { dark: '#000000', gilded: '#FAF6EF', abyssal: '#06171C', vesper: '#241A27', jamdani: '#142039' };
     function apply(t, store) {
       root.setAttribute('data-theme', t);
       root.setAttribute('data-mode', t);
       if (meta) meta.setAttribute('content', colors[t] || '#000000');
-      window.dispatchEvent(new Event('themechange'));
+      document.dispatchEvent(new Event('themechange'));
       $$('.theme-switch').forEach(b => {
         b.dataset.mode = t;
         const next = MODES[(MODES.indexOf(t) + 1) % MODES.length];

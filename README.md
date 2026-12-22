@@ -18,8 +18,8 @@ Open `index.html` and look at the top of the `<style>` block, in `:root`:
     --champagne archival certificate ornament (muted champagne-gold)
 
 ### Visual modes
-The theme switch cycles through Dark, Lotus, **Abyssal Archive**, and
-**Vesper Frequency**.
+The theme switch cycles through Dark, Lotus, **Abyssal Archive**,
+**Vesper Frequency**, and **Jamdani Riverloom**.
 Abyssal Archive is a submerged observatory: mineral-ink surfaces, sediment
 contours, refracted caustic light, copper survey marks, and glass-bead skill
 nodes. Its palette is defined by `:root[data-mode="abyssal"]` in
@@ -32,6 +32,14 @@ phosphor traces, an analog frequency dial, and a live readout. Its tuner
 reframes the portfolio's real skills, credentials, and contact links as
 stations; its receiver-log layout hides the node graph while selected. Its
 palette lives under `:root[data-mode="vesper"]` in the same theme stylesheet.
+
+Jamdani Riverloom draws on the supplementary-weft craft of Jamdani: indigo
+ground, cotton threads, madder and saffron motifs, and a softly shifting
+textile surface. Its interactive weave re-expresses real skill relationships
+as selectable motifs, with credential imprints and contact channels in their
+own woven collections. The old node graph is hidden in this mode. Its palette
+and material language live under `:root[data-mode="jamdani"]` in
+`assets/theme/gilded.css`.
 
 ### Navigation
 Desktop links: search for `<ul class="nav-links">`.
